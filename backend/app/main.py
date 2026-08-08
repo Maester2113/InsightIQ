@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 
+from app.routers.datasets import router as dataset_router
+
 app = FastAPI()
 
 
@@ -9,3 +11,6 @@ def home():
         "message": "Welcome to InsightIQ",
         "status": "Backend is running successfully.",
     }
+
+
+app.include_router(dataset_router)
